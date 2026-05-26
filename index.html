@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mie Ayam Premium Yogyakarta - Warisan Kuliner Modern</title>
+    <meta name="description" content="Nikmati Mie Ayam premium dengan bahan terbaik dan resep warisan keluarga di Yogyakarta. Reservasi sekarang untuk pengalaman kuliner tak terlupakan." />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Mie Ayam Premium Yogyakarta - Warisan Kuliner Modern">
+    <meta property="og:description" content="Nikmati Mie Ayam premium dengan bahan terbaik dan resep warisan keluarga di Yogyakarta">
+    <meta property="og:type" content="website">
+    
+    <!-- Schema Markup -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Mie Ayam Premium Yogyakarta",
+      "image": "/images/restaurant.jpg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Malioboro No. 123",
+        "addressLocality": "Yogyakarta",
+        "addressRegion": "DIY",
+        "postalCode": "55213"
+      },
+      "priceRange": "$$"
+    }
+    </script>
+    <script type="module">
+      if (import.meta.hot?.on) {
+        import.meta.hot.on('vite:error', (error) => {
+          if (error.err) {
+            console.error(
+              [error.err.message, error.err.frame].filter(Boolean).join('\n'),
+            )
+          }
+        })
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
