@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, UtensilsCrossed } from 'lucide-react';
+import { Menu, X, UtensilsCrossed, LogIn, UserIcon, LogOut } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
+import { AuthModal } from '@/components/ui/AuthModal';
+import { useAuth } from '@/context/AuthContext';
 import { cn } from '@/lib/utils';
 
 const navItems = [
@@ -15,6 +17,8 @@ const navItems = [
 export const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
+  const { isAuthenticated, user, logout } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,6 +53,29 @@ export const Navbar = () => {
               {item.label}
             </a>
           ))}
+          {isAuthenticated ? (
+            <div className="flex items-center gap-3">
+              <span className="text-secondary-white/70 text-sm flex items-center gap-1.5">
+                <UserIcon className="w-4 h-4 text-primary-gold" />
+                {user?.name}
+              </span>
+              <button
+                onClick={logout}
+                className="text-secondary-white/50 hover:text-primary-gold transition-colors"
+                title="Keluar"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => setIsAuthModalOpen(true)}
+              className="flex items-center gap-1.5 text-secondary-white hover:text-primary-gold transition-colors font-medium text-sm tracking-wide uppercase"
+            >
+              <LogIn className="w-4 h-4" />
+              Masuk
+            </button>
+          )}
           <Button
             variant="primary"
             size="sm"
@@ -80,6 +107,26 @@ export const Navbar = () => {
               {item.label}
             </a>
           ))}
+          {isAuthenticated ? (
+            <div className="flex items-center justify-center gap-2 text-sm text-secondary-white/70">
+              <UserIcon className="w-4 h-4 text-primary-gold" />
+              {user?.name}
+              <button onClick={logout} className="text-red-400 hover:text-red-300 ml-2 text-xs">
+                Keluar
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => {
+                setIsMobileMenuOpen(false);
+                setIsAuthModalOpen(true);
+              }}
+              className="text-secondary-white hover:text-primary-gold py-2 text-center font-medium flex items-center justify-center gap-1.5"
+            >
+              <LogIn className="w-4 h-4" />
+              Masuk / Daftar
+            </button>
+          )}
           <Button
             variant="primary"
             className="w-full"
@@ -92,6 +139,8 @@ export const Navbar = () => {
           </Button>
         </div>
       )}
+
+      <AuthModal isOpen={isAuthModalOpen} onClose={() => setIsAuthModalOpen(false)} />
     </nav>
   );
 };
